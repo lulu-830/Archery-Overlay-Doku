@@ -8,6 +8,12 @@ Eine Zielscheibe mit rotem Mittelpunkt läuft in sieben Runden von rechts nach l
 
 Aus einer Bildschirmaufnahme gemessene Scheibentempi: etwa 105, 175, 150, 225, 165 und 210 Pixel pro Sekunde in den Runden 1 bis 6.
 
+## Prinzip
+
+![Schema des Zeitpunkts](bilder/prinzip-schema.png)
+
+Schemazeichnung, kein Spiel-Screenshot.
+
 ## Was das Script macht
 
 1. **F1:** Es klickt auf „Start Game“.
