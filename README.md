@@ -1,59 +1,29 @@
 # Archery-Minispiel-Script – Dokumentation
 
-Dokumentation zu einem **AutoIt-Script für das Bogenschieß-Minispiel** in Endless Frontier 2 (EF2), mit Overlay und Selbstkalibrierung. Nur Beschreibung, kein Quellcode.
+**AutoIt-Script für das Bogenschieß-Minispiel in Endless Frontier 2 (EF2)**, mit Overlay und Selbstkalibrierung. Es misst das Tempo der Zielscheibe und löst den Schuss genau dann aus, wenn sie über der Bogenmitte steht.
 
-## Das Minispiel
+> Nur Dokumentation, kein Quellcode.
 
-Eine Zielscheibe mit rotem Mittelpunkt läuft in sieben Runden von rechts nach links. Jede Runde hat ihr eigenes Tempo, innerhalb einer Runde bleibt es gleich. Der Pfeil fliegt immer gleich schnell. Ein Klick an der Stelle des Start-Buttons schießt, ein Treffer in die Mitte gibt die volle Punktzahl.
+![Prinzip](bilder/prinzip-schema.png)
 
-Aus einer Bildschirmaufnahme gemessene Scheibentempi: etwa 105, 175, 150, 225, 165 und 210 Pixel pro Sekunde in den Runden 1 bis 6.
+## Inhalt
 
-## Prinzip
-
-![Schema des Zeitpunkts](bilder/prinzip-schema.png)
-
-Schemazeichnung, kein Spiel-Screenshot.
-
-## Was das Script macht
-
-1. **F1:** Es klickt auf „Start Game“.
-2. Es misst per Pixelsuche laufend die Position des roten Punkts und berechnet daraus das Tempo.
-3. Es klickt genau dann erneut an die Stelle des Start-Buttons, wenn die Scheibe nach der **Vorlaufzeit** (Flugzeit des Pfeils plus Eingabeverzögerung) über der Bogenmitte steht.
-4. Nach sieben Runden schaltet es sich ab.
-
-## Bedienung
-
-| Taste | Funktion |
+| Seite | Thema |
 |---|---|
-| F1 | Start/Stopp |
-| F2 | Maus auf „Start Game“ halten: Position speichern (es wird nicht geklickt) |
-| F3 | Maus auf den roten Punkt halten: Höhe speichern |
-| F4 | Maus auf die Bogenmitte halten: Mittelachse speichern |
-| F5 / F6 | Vorlaufzeit −10 / +10 ms |
-| F7 | Gelerntes zurücksetzen |
-| F8 | Overlay ein/aus |
-| F9 | Auto-Kalibrierung ein/aus |
-| F10 | Beenden |
+| [docs/minispiel.md](docs/minispiel.md) | Das Minispiel und gemessene Tempi |
+| [docs/bedienung.md](docs/bedienung.md) | Tasten, Einrichtung, Overlay |
+| [docs/kalibrierung.md](docs/kalibrierung.md) | Standardwerte, manuell und automatisch |
+| [docs/funktionsweise.md](docs/funktionsweise.md) | Messung, Vorlaufzeit, Treffer-Rückmeldung |
+| [docs/tests-und-grenzen.md](docs/tests-und-grenzen.md) | Simulation, Status, Hinweise |
 
-## Overlay
+## Ablauf pro Runde
 
-Transparent und klick-durchlässig, oben links: Status, Schusszahl, Vorlaufzeit, Position und Tempo der Scheibe. Dazu Hilfslinien an der Mittelachse.
+![Ablauf](bilder/ablauf.png)
 
-## Kalibrierung
+## Kurzfassung
 
-- **Standardwerte** stammen aus einer Aufnahme bei 1920×1080: Start-Button 960/718, Scheibenhöhe Y 441, Bogenmitte X 960, Vorlaufzeit 650 ms.
-- **Manuell:** Trifft der Pfeil rechts von der Mitte, F6 drücken, trifft er links, F5.
-- **Automatisch:** Nach jedem Treffer steckt der Pfeil in der Scheibe. Das Script erkennt ihn und korrigiert die Vorlaufzeit.
-- Einstellungen stehen in `ArcheryBot.ini`.
-
-## Voraussetzungen
-
-Windows-Skalierung auf 100 %, sonst stimmen die Koordinaten nicht (alternativ F2 bis F4 neu setzen). AutoIt muss installiert sein.
-
-## Status
-
-In einer Simulation mit den Daten aus dem Video traf jeder Schuss, die Abweichung lag höchstens bei 3 Pixeln. Im echten Spiel ist das Script **nicht getestet**.
-
-## Hinweis
-
-Das Script klickt selbstständig. Prüfe vor der Nutzung, ob die Nutzungsbedingungen des Spiels das erlauben.
+1. **F1** startet: Das Script klickt auf „Start Game“.
+2. Es misst per Pixelsuche laufend die Position des roten Punkts der Scheibe.
+3. Aus den Positionen berechnet es das Tempo und löst den Schuss rechtzeitig aus (**Vorlaufzeit** = Flugzeit des Pfeils plus Eingabeverzögerung).
+4. Nach jedem Treffer korrigiert es die Vorlaufzeit selbst.
+5. Nach sieben Runden schaltet es sich ab.
